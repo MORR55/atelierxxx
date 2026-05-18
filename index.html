@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ATELIER — Проекты</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+  --bg:#0a0a0a;
+  --card:#121212;
+  --text:#f4f1eb;
+  --muted:#9e978f;
+  --gold:#c7a27c;
+  --border:rgba(255,255,255,0.08);
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Inter',sans-serif;
+  overflow-x:hidden;
+}
+
+img{
+  width:100%;
+  display:block;
+}
+
+a{
+  text-decoration:none;
+  color:inherit;
+}
+
+.container{
+  width:min(1400px,92%);
+  margin:auto;
+}
+
+/* NAV */
+
+nav{
+  position:fixed;
+  width:100%;
+  z-index:1000;
+  backdrop-filter:blur(18px);
+  background:rgba(0,0,0,0.4);
+  border-bottom:1px solid var(--border);
+}
+
+.nav-wrapper{
+  height:90px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.logo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:34px;
+  letter-spacing:4px;
+}
+
+.nav-links{
+  display:flex;
+  gap:36px;
+  flex-wrap:wrap;
+}
+
+.nav-links a{
+  position:relative;
+  text-transform:uppercase;
+  font-size:12px;
+  letter-spacing:2px;
+  color:#c8c1b9;
+}
+
+.nav-links a::after{
+  content:'';
+  position:absolute;
+  left:0;
+  bottom:-8px;
+  width:0;
+  height:1px;
+  background:var(--gold);
+  transition:0.4s;
+}
+
+.nav-links a:hover::after{
+  width:100%;
+}
+
+/* INTRO */
+
+.intro{
+  padding-top:180px;
+  padding-bottom:120px;
+}
+
+.intro-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:60px;
+  align-items:end;
+}
+
+.section-label{
+  color:var(--gold);
+  text-transform:uppercase;
+  letter-spacing:4px;
+  font-size:12px;
+  margin-bottom:24px;
+}
+
+.intro h1{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(58px,10vw,150px);
+  line-height:0.9;
+  font-weight:500;
+}
+
+.intro-text{
+  color:var(--muted);
+  line-height:2;
+  font-size:16px;
+}
+
+/* PROJECT */
+
+.project{
+  padding:120px 0;
+  border-top:1px solid var(--border);
+}
+
+.project-grid{
+  display:grid;
+  grid-template-columns:1.1fr 0.9fr;
+  gap:70px;
+  align-items:center;
+}
+
+.project.reverse .project-grid{
+  grid-template-columns:0.9fr 1.1fr;
+}
+
+.project-image{
+  overflow:hidden;
+  border-radius:18px;
+}
+
+.project-image img{
+  height:800px;
+  object-fit:cover;
+  transition:1.2s;
+}
+
+.project-image:hover img{
+  transform:scale(1.05);
+}
+
+.project-number{
+  font-family:'Cormorant Garamond',serif;
+  font-size:110px;
+  color:rgba(255,255,255,0.08);
+  line-height:1;
+  margin-bottom:10px;
+}
+
+.project-category{
+  color:var(--gold);
+  text-transform:uppercase;
+  letter-spacing:3px;
+  font-size:11px;
+  margin-bottom:16px;
+}
+
+.project-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(44px,6vw,88px);
+  line-height:0.95;
+  margin-bottom:28px;
+}
+
+.project-description{
+  color:var(--muted);
+  line-height:1.9;
+  margin-bottom:50px;
+  max-width:520px;
+}
+
+.project-meta{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:26px;
+}
+
+.meta-item{
+  border-top:1px solid var(--border);
+  padding-top:16px;
+}
+
+.meta-title{
+  color:#8f8880;
+  text-transform:uppercase;
+  font-size:11px;
+  letter-spacing:2px;
+  margin-bottom:10px;
+}
+
+.meta-value{
+  color:#e4ddd5;
+  line-height:1.6;
+}
+
+/* MATERIALS */
+
+.materials{
+  padding:160px 0;
+  border-top:1px solid var(--border);
+}
+
+.materials-head{
+  margin-bottom:70px;
+}
+
+.materials-head h2{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(54px,8vw,120px);
+  line-height:0.9;
+  margin-bottom:24px;
+  font-weight:500;
+}
+
+.materials-head p{
+  color:var(--muted);
+  line-height:1.9;
+  max-width:700px;
+}
+
+.materials-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:24px;
+}
+
+.material-card{
+  position:relative;
+  overflow:hidden;
+  border-radius:18px;
+}
+
+.material-card img{
+  height:420px;
+  object-fit:cover;
+  transition:1s;
+}
+
+.material-card:hover img{
+  transform:scale(1.08);
+}
+
+.material-card::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:
+  linear-gradient(to top,
+  rgba(0,0,0,0.9),
+  transparent 55%);
+  z-index:1;
+}
+
+.material-info{
+  position:absolute;
+  left:24px;
+  bottom:24px;
+  z-index:2;
+}
+
+.material-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:34px;
+  margin-bottom:6px;
+}
+
+.material-desc{
+  color:#c4bdb5;
+  font-size:13px;
+}
+
+/* PROCESS */
+
+.process{
+  padding:160px 0;
+}
+
+.process-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:30px;
+}
+
+.process-card{
+  border-top:1px solid var(--border);
+  padding-top:24px;
+}
+
+.process-number{
+  font-family:'Cormorant Garamond',serif;
+  font-size:70px;
+  color:rgba(255,255,255,0.1);
+  margin-bottom:18px;
+}
+
+.process-card h3{
+  margin-bottom:14px;
+  font-size:18px;
+  font-weight:500;
+}
+
+.process-card p{
+  color:var(--muted);
+  line-height:1.8;
+}
+
+/* ABOUT */
+
+.about{
+  padding:160px 0;
+  border-top:1px solid var(--border);
+}
+
+.about-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:70px;
+  align-items:center;
+}
+
+.about-image{
+  overflow:hidden;
+  border-radius:18px;
+}
+
+.about-image img{
+  height:700px;
+  object-fit:cover;
+}
+
+.about h2{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(52px,7vw,100px);
+  line-height:0.95;
+  margin-bottom:30px;
+  font-weight:500;
+}
+
+.about p{
+  color:var(--muted);
+  line-height:1.9;
+}
+
+/* CONTACTS */
+
+.contacts{
+  padding:160px 0;
+  text-align:center;
+  border-top:1px solid var(--border);
+}
+
+.contacts h2{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(60px,8vw,140px);
+  line-height:0.9;
+  margin-bottom:30px;
+}
+
+.contacts p{
+  color:#b0a9a1;
+  max-width:700px;
+  margin:0 auto 50px;
+  line-height:1.9;
+}
+
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:22px 46px;
+  background:var(--gold);
+  color:#111;
+  text-transform:uppercase;
+  letter-spacing:2px;
+  font-size:12px;
+  transition:0.4s;
+}
+
+.btn:hover{
+  transform:translateY(-4px);
+}
+
+.contact-links{
+  margin-top:50px;
+  display:flex;
+  justify-content:center;
+  gap:30px;
+  flex-wrap:wrap;
+  color:#d7d0c8;
+}
+
+/* FOOTER */
+
+footer{
+  border-top:1px solid var(--border);
+  padding:50px 0;
+}
+
+.footer-grid{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+  flex-wrap:wrap;
+}
+
+.footer-text{
+  color:#8d867e;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1100px){
+
+  .intro-grid,
+  .project-grid,
+  .project.reverse .project-grid,
+  .about-grid{
+    grid-template-columns:1fr;
+  }
+
+  .materials-grid{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .process-grid{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .project-image img{
+    height:600px;
+  }
+
+}
+
+@media(max-width:768px){
+
+  .nav-wrapper{
+    height:auto;
+    padding:24px 0;
+    flex-direction:column;
+    gap:20px;
+  }
+
+  .nav-links{
+    justify-content:center;
+    gap:20px;
+  }
+
+  .intro{
+    padding-top:220px;
+  }
+
+  .materials-grid,
+  .process-grid{
+    grid-template-columns:1fr;
+  }
+
+  .project-image img{
+    height:420px;
+  }
+
+  .about-image img{
+    height:420px;
+  }
+
+  .material-card img{
+    height:320px;
+  }
+
+  .project-meta{
+    grid-template-columns:1fr;
+  }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- NAV -->
+
+<nav>
+
+<div class="container nav-wrapper">
+
+<div class="logo">
+ATELIER
+</div>
+
+<div class="nav-links">
+<a href="#projects">Проекты</a>
+<a href="#materials">Материалы</a>
+<a href="#process">Процесс</a>
+<a href="#about">О нас</a>
+<a href="#contacts">Контакты</a>
+</div>
+
+</div>
+
+</nav>
+
+<!-- INTRO -->
+
+<section class="intro" id="projects">
+
+<div class="container intro-grid">
+
+<div>
+
+<div class="section-label">
+Портфолио студии
+</div>
+
+<h1>
+Проекты,<br>
+созданные<br>
+для жизни
+</h1>
+
+</div>
+
+<div class="intro-text">
+Каждое пространство ATELIER создаётся вокруг ощущений —
+тишины, света, приватности и тактильности натуральных материалов.
+Мы проектируем интерьеры, которые остаются актуальными спустя годы.
+</div>
+
+</div>
+
+</section>
+
+<!-- PROJECT 1 -->
+
+<section class="project">
+
+<div class="container project-grid">
+
+<div class="project-image">
+
+<img src="https://images.unsplash.com/photo-1494526585095-c41746248156?q=80&w=2200&auto=format&fit=crop">
+
+</div>
+
+<div>
+
+<div class="project-number">
+01
+</div>
+
+<div class="project-category">
+Пентхаус · Рига
+</div>
+
+<div class="project-title">
+Skyline Residence
+</div>
+
+<div class="project-description">
+Интерьер частной резиденции с панорамным видом на город.
+В основе концепции — тёплый камень, мягкий свет
+и спокойная архитектура пространства.
+</div>
+
+<div class="project-meta">
+
+<div class="meta-item">
+<div class="meta-title">
+Площадь
+</div>
+<div class="meta-value">
+320 м²
+</div>
+</div>
+
+<div class="meta-item">
+<div class="meta-title">
+Срок реализации
+</div>
+<div class="meta-value">
+11 месяцев
+</div>
+</div>
+
+<div class="meta-item">
+<div class="meta-title">
+Материалы
+</div>
+<div class="meta-value">
+Травертин · Дуб · Бронза
+</div>
+</div>
+
+<div class="meta-item">
+<div class="meta-title">
+Формат
+</div>
+<div class="meta-value">
+Полная реализация
+</div>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- PROJECT 2 -->
+
+<section class="project">
+
+<div class="container project-grid">
+
+<div>
+
+<div class="project-number">
+02
+</div>
+
+<div class="project-category">
+Частная вилла
+</div>
+
+<div class="project-title">
+Quiet Geometry
+</div>
+
+<div class="project-description">
+Минималистичная вилла, построенная на естественном освещении,
+мягких оттенках и визуальном спокойствии пространства.
+</div>
+
+<div class="project-meta">
+
+<div class="meta-item">
+<div class="meta-title">
+Площадь
+</div>
+<div class="meta-value">
+540 м²
+</div>
+</div>
+
+<div class="meta-item">
+<div class="meta-title">
+Локация
+</div>
+<div class="meta-value">
+Юрмала
+</div>
+</div>
+
+<div class="meta-item">
+<div class="meta-title">
+Концепция
+</div>
+<div class="meta-value">
+Мягкий минимализм
+</div>
+</div>
+
+<div class="meta-item">
+<div class="meta-title">
+Год
+</div>
+<div class="meta-value">
+2026
+</div>
+</div>
+
+</div>
+
+</div>
+
+<div class="project-image">
+
+<img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?q=80&w=2200&auto=format&fit=crop">
+
+</div>
+
+</div>
+
+</section>
+
+<!-- MATERIALS -->
+
+<section class="materials" id="materials">
+
+<div class="container">
+
+<div class="materials-head">
+
+<div class="section-label">
+Материалы
+</div>
+
+<h2>
+Тактильность<br>
+и детали
+</h2>
+
+<p>
+Мы используем натуральные материалы, архитектурный свет
+и сложные текстуры, которые формируют ощущение настоящего luxury.
+</p>
+
+</div>
+
+<div class="materials-grid">
+
+<div class="material-card">
+
+<img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?q=80&w=1200&auto=format&fit=crop">
+
+<div class="material-info">
+
+<div class="material-name">
+Травертин
+</div>
+
+<div class="material-desc">
+Натуральный итальянский камень
+</div>
+
+</div>
+
+</div>
+
+<div class="material-card">
+
+<img src="https://images.unsplash.com/photo-1484154218962-a197022b5858?q=80&w=1200&auto=format&fit=crop">
+
+<div class="material-info">
+
+<div class="material-name">
+Дуб
+</div>
+
+<div class="material-desc">
+Тёплые текстурные поверхности
+</div>
+
+</div>
+
+</div>
+
+<div class="material-card">
+
+<img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?q=80&w=1200&auto=format&fit=crop">
+
+<div class="material-info">
+
+<div class="material-name">
+Свет
+</div>
+
+<div class="material-desc">
+Архитектурное освещение
+</div>
+
+</div>
+
+</div>
+
+<div class="material-card">
+
+<img src="https://images.unsplash.com/photo-1494526585095-c41746248156?q=80&w=1200&auto=format&fit=crop">
+
+<div class="material-info">
+
+<div class="material-name">
+Бронза
+</div>
+
+<div class="material-desc">
+Индивидуальные металлические детали
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- PROCESS -->
+
+<section class="process" id="process">
+
+<div class="container">
+
+<div class="section-label">
+Как мы работаем
+</div>
+
+<div class="process-grid">
+
+<div class="process-card">
+
+<div class="process-number">
+01
+</div>
+
+<h3>
+Стратегия
+</h3>
+
+<p>
+Анализируем образ жизни клиента и архитектуру пространства.
+</p>
+
+</div>
+
+<div class="process-card">
+
+<div class="process-number">
+02
+</div>
+
+<h3>
+Концепция
+</h3>
+
+<p>
+Создаём визуальную идею проекта и атмосферу интерьера.
+</p>
+
+</div>
+
+<div class="process-card">
+
+<div class="process-number">
+03
+</div>
+
+<h3>
+Реализация
+</h3>
+
+<p>
+Полностью сопровождаем стройку и контролируем детали.
+</p>
+
+</div>
+
+<div class="process-card">
+
+<div class="process-number">
+04
+</div>
+
+<h3>
+Финальный стиль
+</h3>
+
+<p>
+Подбираем декор, свет и финальные акценты пространства.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section class="about" id="about">
+
+<div class="container about-grid">
+
+<div class="about-image">
+
+<img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=2200&auto=format&fit=crop">
+
+</div>
+
+<div>
+
+<div class="section-label">
+О студии
+</div>
+
+<h2>
+Мы проектируем
+пространства,
+в которых хочется жить
+</h2>
+
+<p>
+ATELIER — студия премиальных интерьеров,
+объединяющая архитектурный подход,
+натуральные материалы и внимание к деталям.
+Наша цель — создавать интерьеры,
+которые выглядят актуально спустя годы
+и отражают образ жизни владельца.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- CONTACTS -->
+
+<section class="contacts" id="contacts">
+
+<div class="container">
+
+<h2>
+Обсудим<br>
+ваш проект
+</h2>
+
+<p>
+Создадим интерьер, который будет выглядеть дорого,
+ощущаться спокойно и работать на ваш стиль жизни.
+</p>
+
+<a href="mailto:atelier@email.com" class="btn">
+Связаться с нами
+</a>
+
+<div class="contact-links">
+
+<a href="tel:+37100000000">
++666 66 666 666
+</a>
+
+<a href="https://yandex.ru/video/preview/3250377221593401768?from_type=vast&parent-reqid=1779117268248212-10230428223477659677-balancer-l7leveler-kubr-yp-klg-326-BAL&reqid=1779117246226358-11298379378967167910-balancer-l7leveler-kubr-yp-klg-326-BAL&suggest_reqid=706991087177911719272747665843094&text=коты+ебутсяt">
+Instagram
+</a>
+
+<a href="https://t.me/law55omsk">
+Telegram
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+<div class="container footer-grid">
+
+<div class="logo">
+ATELIER
+</div>
+
+<div class="footer-text">
+Luxury Interior Studio © 2026
+</div>
+
+</div>
+
+</footer>
+
+</body>
+</html>
